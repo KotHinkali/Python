@@ -194,6 +194,8 @@ def _check_forbidden_constructs(file_path: str, forbidden: List[str]) -> List[st
         node_type = type(node).__name__
         if node_type in forbidden:
             found.add(node_type)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id in forbidden:
+            found.add(node.func.id)
 
     return sorted(found)
 
