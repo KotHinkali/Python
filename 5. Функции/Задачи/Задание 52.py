@@ -12,4 +12,4 @@ while k != n:
     l = l + 1
     if is_perfect(l):
         k+=1
-        print(l)
+        print(l, end=' ')
