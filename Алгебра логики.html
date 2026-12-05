@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Алгебра логики. Функции и законы</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/prism.css">
+</head>
+<body>
+<div class="container">
+    <header class="header">
+        <h1>Алгебра логики</h1>
+        <p>Логические функции, приоритет операций, таблицы истинности и законы алгебры логики</p>
+    </header>
+
+    <nav class="nav">
+        <ul>
+            <li><a href="#functions">📐 Функции</a></li>
+            <li><a href="#priority">🔢 Приоритет</a></li>
+            <li><a href="#truth">📊 Таблица истинности</a></li>
+            <li><a href="#laws">⚖️ Законы</a></li>
+            <li><a href="#examples">🛠️ Примеры применения</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <section id="functions" class="section">
+            <h2><span class="emoji">📐</span>1. Функции алгебры логики</h2>
+
+            <p>В алгебре логики переменные принимают только два значения: <strong>1</strong> (истина) и <strong>0</strong> (ложь). Над ними выполняются логические операции (функции). Основных пять: <strong>отрицание, конъюнкция, дизъюнкция, импликация и эквивалентность</strong>.</p>
+
+            <div class="success">
+                <strong>💡 Совет:</strong> Одна и та же операция в разных учебниках, задачниках и языках программирования обозначается по-разному. В задачах ЕГЭ чаще всего встречаются <strong>¬, ∧, ∨, →, ≡</strong>.
+            </div>
+
+            <h3>Сводная таблица операций и обозначений</h3>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Операция</th>
+                        <th>Читается</th>
+                        <th>Варианты обозначений</th>
+                        <th>Когда равна 1</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Отрицание</strong><br>(инверсия, НЕ)</td>
+                        <td>«не A»</td>
+                        <td>
+                            <span class="code">¬A</span>
+                            <span class="code"><span class="ov">A</span></span>
+                            <span class="code">!A</span>
+                            <span class="code">~A</span>
+                            <span class="code">NOT A</span>
+                        </td>
+                        <td>когда <strong>A = 0</strong> (значение меняется на противоположное)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Конъюнкция</strong><br>(логическое умножение, И)</td>
+                        <td>«A и B»</td>
+                        <td>
+                            <span class="code">A ∧ B</span>
+                            <span class="code">A &amp; B</span>
+                            <span class="code">A · B</span>
+                            <span class="code">AB</span>
+                            <span class="code">A AND B</span>
+                        </td>
+                        <td>когда <strong>оба</strong> операнда равны 1</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Дизъюнкция</strong><br>(логическое сложение, ИЛИ)</td>
+                        <td>«A или B»</td>
+                        <td>
+                            <span class="code">A ∨ B</span>
+                            <span class="code">A | B</span>
+                            <span class="code">A + B</span><br>
+                            <span class="code">A OR B</span>
+                        </td>
+                        <td>когда <strong>хотя бы один</strong> операнд равен 1 (ложна только при 0 и 0)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Импликация</strong><br>(следование, «если...то»)</td>
+                        <td>«если A, то B»<br>«из A следует B»</td>
+                        <td>
+                            <span class="code">A → B</span>
+                            <span class="code">A ⇒ B</span>
+                            <span class="code">A ⊃ B</span>
+                        </td>
+                        <td>всегда, <strong>кроме</strong> случая A = 1, B = 0 («из истины не может следовать ложь»)</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Эквивалентность</strong><br>(равносильность)</td>
+                        <td>«A тогда и только тогда, когда B»</td>
+                        <td>
+                            <span class="code">A ≡ B</span>
+                            <span class="code">A ↔ B</span>
+                            <span class="code">A ⇔ B</span>
+                            <span class="code">A ~ B</span><br>
+                            <span class="code">A = B</span>
+                        </td>
+                        <td>когда A и B <strong>совпадают</strong> (оба 0 или оба 1)</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>➕ Дополнительная операция: исключающее ИЛИ (сумма по модулю 2)</h4>
+                <p>Обозначается <span class="code">A ⊕ B</span>, в Python — <span class="code">A != B</span> (для целых 0/1 ещё <span class="code">A ^ B</span>). Равна 1, когда A и B <strong>различны</strong>. Является отрицанием эквивалентности: <strong>A ⊕ B = ¬(A ≡ B)</strong>.</p>
+            </div>
+
+            <h3>Как запомнить каждую операцию</h3>
+
+            <div class="task-card">
+                <h4>Краткие правила</h4>
+                <div class="solution">
+                    <ul>
+                        <li><strong>¬ (НЕ)</strong> — «переворачивает» значение: ¬0 = 1, ¬1 = 0.</li>
+                        <li><strong>∧ (И)</strong> — единица только тогда, когда <strong>все</strong> операнды равны 1. Ведёт себя как умножение: 1·1 = 1, остальные случаи 0.</li>
+                        <li><strong>∨ (ИЛИ)</strong> — ноль только тогда, когда <strong>все</strong> операнды равны 0. Ведёт себя как «максимум» из значений.</li>
+                        <li><strong>→ (импликация)</strong> — ложна <strong>единственный раз</strong>: 1 → 0 = 0. Если A = 0, импликация истинна при любом B.</li>
+                        <li><strong>≡ (эквивалентность)</strong> — истинна, когда значения одинаковы.</li>
+                    </ul>
+                    <p>Для значений 0 и 1 в Python: <span class="code">A and B</span> — это «минимум», <span class="code">A or B</span> — «максимум», <span class="code">A &lt;= B</span> — обычное сравнение «меньше или равно», <span class="code">A == B</span> — обычное сравнение на равенство.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="priority" class="section">
+            <h2><span class="emoji">🔢</span>Приоритет логических операций</h2>
+
+            <p>Если в выражении нет скобок, операции выполняются в порядке убывания приоритета (<strong>от высшего к низшему</strong>):</p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Приоритет</th>
+                        <th>Операция</th>
+                        <th>Обозначение</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>1 (высший)</strong></td>
+                        <td>Отрицание</td>
+                        <td><strong>¬</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>2</strong></td>
+                        <td>Конъюнкция</td>
+                        <td><strong>∧</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>3</strong></td>
+                        <td>Дизъюнкция</td>
+                        <td><strong>∨</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>4</strong></td>
+                        <td>Импликация</td>
+                        <td><strong>→</strong></td>
+                    </tr>
+                    <tr>
+                        <td><strong>5 (низший)</strong></td>
+                        <td>Эквивалентность</td>
+                        <td><strong>≡</strong></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>Мнемоника</h4>
+                <p>Конъюнкция — это «умножение», дизъюнкция — «сложение», поэтому, как и в арифметике, <strong>∧ выполняется раньше ∨</strong>. Импликация и эквивалентность — самые «слабые» операции, они связывают уже готовые части выражения.</p>
+                <p>Операции одного приоритета выполняются <strong>слева направо</strong>. Для цепочки импликаций без скобок (A → B → C) принято считать порядок справа налево: A → (B → C). В заданиях ЕГЭ скобки в таких случаях обычно расставлены явно.</p>
+            </div>
+
+            <h3>Пример: порядок вычисления</h3>
+
+            <p>Пусть <strong>A = 1, B = 0, C = 1</strong>. Вычислим:</p>
+
+            <div class="example-box" style="text-align: center;">
+                <p style="font-size: 1.2em; font-family: 'Courier New', monospace;">
+                    <strong>F = ¬A ∨ B ∧ C → A ≡ B</strong>
+                </p>
+            </div>
+
+            <p>Расставим скобки в соответствии с приоритетом: <strong>F = (((¬A) ∨ (B ∧ C)) → A) ≡ B</strong></p>
+
+            <div class="table-container">
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Шаг</th>
+                        <th>Действие</th>
+                        <th>Результат</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>¬A = ¬1</td>
+                        <td><strong>0</strong></td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td>B ∧ C = 0 ∧ 1</td>
+                        <td><strong>0</strong></td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td>¬A ∨ (B ∧ C) = 0 ∨ 0</td>
+                        <td><strong>0</strong></td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td>0 → A = 0 → 1</td>
+                        <td><strong>1</strong></td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td>1 ≡ B = 1 ≡ 0</td>
+                        <td><strong>0</strong></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="success">
+                <strong>✅ Ответ:</strong> F = 0
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Внимание: приоритеты в Python отличаются!</strong>
+                <p>В Python операторы сравнения (<span class="code">&lt;=</span>, <span class="code">==</span>, <span class="code">!=</span>) имеют приоритет <strong>выше</strong>, чем <span class="code">not</span>, <span class="code">and</span> и <span class="code">or</span>. Порядок в Python: сравнения → <span class="code">not</span> → <span class="code">and</span> → <span class="code">or</span>. Кроме того, <span class="code">&lt;=</span> и <span class="code">==</span> имеют один уровень и могут образовывать цепочки сравнений.</p>
+                <ul>
+                    <li><span class="code">not A &lt;= B</span> — это <span class="code">not (A &lt;= B)</span>, а не <span class="code">(not A) &lt;= B</span>. При A = 1, B = 1 первое равно <strong>False</strong>, а ¬A → B равно <strong>1</strong>.</li>
+                    <li><span class="code">A or B == C</span> — это <span class="code">A or (B == C)</span>, а не <span class="code">(A or B) == C</span>.</li>
+                </ul>
+                <p><strong>Правило:</strong> при переводе формулы в Python всегда ставьте скобки вокруг каждой операции <span class="code">not</span>, <span class="code">&lt;=</span> и <span class="code">==</span>. Формула из примера выше: <span class="code">(((not A) or (B and C)) &lt;= A) == B</span></p>
+            </div>
+        </section>
+
+        <section id="truth" class="section">
+            <h2><span class="emoji">📊</span>Таблица истинности основных операций</h2>
+
+            <p>В таблице собраны значения всех операций для каждой комбинации значений A и B. Столбец ¬A зависит только от A (отрицание — операция над одним операндом), остальные — от пары (A, B).</p>
+
+            <div class="table-container">
+                <table class="truth-table">
+                    <thead>
+                    <tr>
+                        <th>A</th>
+                        <th>B</th>
+                        <th>¬A</th>
+                        <th>A ∧ B</th>
+                        <th>A ∨ B</th>
+                        <th>A → B</th>
+                        <th>A ≡ B</th>
+                        <th>A ⊕ B</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td>0</td><td>0</td>
+                        <td class="t1">1</td><td class="t0">0</td><td class="t0">0</td><td class="t1">1</td><td class="t1">1</td><td class="t0">0</td>
+                    </tr>
+                    <tr>
+                        <td>0</td><td>1</td>
+                        <td class="t1">1</td><td class="t0">0</td><td class="t1">1</td><td class="t1">1</td><td class="t0">0</td><td class="t1">1</td>
+                    </tr>
+                    <tr>
+                        <td>1</td><td>0</td>
+                        <td class="t0">0</td><td class="t0">0</td><td class="t1">1</td><td class="t0">0</td><td class="t0">0</td><td class="t1">1</td>
+                    </tr>
+                    <tr>
+                        <td>1</td><td>1</td>
+                        <td class="t0">0</td><td class="t1">1</td><td class="t1">1</td><td class="t1">1</td><td class="t1">1</td><td class="t0">0</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="example-box">
+                <h4>На что обратить внимание</h4>
+                <ul>
+                    <li><strong>A ∧ B</strong> содержит всего одну единицу (строка 1, 1).</li>
+                    <li><strong>A ∨ B</strong> содержит всего один ноль (строка 0, 0).</li>
+                    <li><strong>A → B</strong> содержит всего один ноль (строка 1, 0), в остальных строках истинна.</li>
+                    <li><strong>A ≡ B</strong> и <strong>A ⊕ B</strong> всегда противоположны друг другу.</li>
+                    <li>Для n переменных таблица содержит <strong>2<sup>n</sup></strong> строк: две переменные — 4 строки, три — 8, четыре — 16.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="laws" class="section">
+            <h2><span class="emoji">⚖️</span>2. Законы алгебры логики</h2>
+
+            <p>Законы алгебры логики — это <strong>равносильные преобразования</strong>: две формулы, связанные знаком «=», принимают одинаковые значения при любых значениях переменных. С их помощью выражения упрощают и приводят к удобному виду. Любой закон можно доказать, построив таблицы истинности обеих частей.</p>
+
+            <div class="warning">
+                <strong>📌 Принцип двойственности:</strong> большинство законов существует в паре. Если в законе заменить ∧ на ∨, ∨ на ∧, 0 на 1 и 1 на 0, получится другой верный закон. Поэтому ниже каждый закон записан в двух формах.
+            </div>
+
+            <h3>2.1. Основные законы</h3>
+
+            <div class="table-container">
+                <table class="laws-table">
+                    <thead>
+                    <tr>
+                        <th>Закон</th>
+                        <th>Форма с ∧</th>
+                        <th>Форма с ∨</th>
+                        <th>Пример применения</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Коммутативность</strong><br>(переместительный)</td>
+                        <td>A ∧ B = B ∧ A</td>
+                        <td>A ∨ B = B ∨ A</td>
+                        <td>C ∧ ¬A = ¬A ∧ C<br>Порядок операндов не важен. Верно также для ≡ и ⊕, но <strong>не</strong> для →.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Ассоциативность</strong><br>(сочетательный)</td>
+                        <td>(A ∧ B) ∧ C = A ∧ (B ∧ C)</td>
+                        <td>(A ∨ B) ∨ C = A ∨ (B ∨ C)</td>
+                        <td>(A ∨ B) ∨ ¬A = A ∨ (B ∨ ¬A)<br>Скобки в цепочке одинаковых операций можно опускать: A ∧ B ∧ C.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Дистрибутивность</strong><br>(распределительный)</td>
+                        <td>A ∧ (B ∨ C) = (A ∧ B) ∨ (A ∧ C)</td>
+                        <td>A ∨ (B ∧ C) = (A ∨ B) ∧ (A ∨ C)</td>
+                        <td>X ∧ (Y ∨ Z) = (X ∧ Y) ∨ (X ∧ Z)<br>В отличие от арифметики, <strong>∨ тоже распределяется относительно ∧</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Двойное отрицание</strong></td>
+                        <td colspan="2" style="text-align: center;">¬(¬A) = A</td>
+                        <td>¬(¬(x &gt; 5)) = x &gt; 5<br>Два отрицания «сокращаются».</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Законы де Моргана</strong></td>
+                        <td>¬(A ∧ B) = ¬A ∨ ¬B</td>
+                        <td>¬(A ∨ B) = ¬A ∧ ¬B</td>
+                        <td>¬(x &lt; 3 ∨ x &gt; 7) = x ≥ 3 ∧ x ≤ 7<br>Отрицание «раскрывается»: знак ∧ меняется на ∨ (и наоборот), отрицается каждый операнд.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Законы поглощения</strong></td>
+                        <td>A ∧ (A ∨ B) = A</td>
+                        <td>A ∨ (A ∧ B) = A</td>
+                        <td>(x &gt; 5) ∨ ((x &gt; 5) ∧ (y &lt; 2)) = x &gt; 5<br>Более «короткое» условие поглощает «длинное».</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Идемпотентность</strong><br>(законы повторения)</td>
+                        <td>A ∧ A = A</td>
+                        <td>A ∨ A = A</td>
+                        <td>(A ∨ B) ∧ (A ∨ B) = A ∨ B<br>Повторяющиеся операнды отбрасываются.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Закон противоречия</strong></td>
+                        <td>A ∧ ¬A = 0</td>
+                        <td>—</td>
+                        <td>(x &gt; 5) ∧ (x ≤ 5) = 0<br>Утверждение не может быть одновременно истинным и ложным.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Закон исключённого третьего</strong></td>
+                        <td>—</td>
+                        <td>A ∨ ¬A = 1</td>
+                        <td>(x &gt; 5) ∨ (x ≤ 5) = 1<br>Одно из двух утверждений (само или его отрицание) всегда истинно.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>2.2. Законы с константами 0 и 1</h3>
+
+            <div class="table-container">
+                <table class="laws-table">
+                    <thead>
+                    <tr>
+                        <th>Закон</th>
+                        <th>Форма с ∧</th>
+                        <th>Форма с ∨</th>
+                        <th>Пример применения</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Нейтральный элемент</strong></td>
+                        <td>A ∧ 1 = A</td>
+                        <td>A ∨ 0 = A</td>
+                        <td>(B ∨ ¬B) ∧ A = 1 ∧ A = A<br>Единица не влияет на конъюнкцию, ноль — на дизъюнкцию.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Поглощающий элемент</strong><br>(законы нуля и единицы)</td>
+                        <td>A ∧ 0 = 0</td>
+                        <td>A ∨ 1 = 1</td>
+                        <td>(A ∧ ¬A) ∧ B = 0 ∧ B = 0<br>Ноль «убивает» конъюнкцию, единица — дизъюнкцию.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>2.3. Законы склеивания и упрощения</h3>
+
+            <div class="table-container">
+                <table class="laws-table">
+                    <thead>
+                    <tr>
+                        <th>Закон</th>
+                        <th>Форма с ∨ (основная)</th>
+                        <th>Двойственная форма</th>
+                        <th>Пример применения</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Склеивание</strong></td>
+                        <td>(A ∧ B) ∨ (A ∧ ¬B) = A</td>
+                        <td>(A ∨ B) ∧ (A ∨ ¬B) = A</td>
+                        <td>(x ∧ y) ∨ (x ∧ ¬y) = x<br>Два слагаемых, отличающихся только отрицанием одной переменной, «склеиваются».</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Закон Порецкого</strong><br>(исключение отрицания)</td>
+                        <td>A ∨ (¬A ∧ B) = A ∨ B</td>
+                        <td>A ∧ (¬A ∨ B) = A ∧ B</td>
+                        <td>(x &gt; 5) ∨ ((x ≤ 5) ∧ (y &gt; 0)) = (x &gt; 5) ∨ (y &gt; 0)<br>Если A уже есть в выражении, то отрицание A в другом слагаемом можно убрать.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>2.4. Законы для импликации, эквивалентности и исключающего ИЛИ</h3>
+
+            <div class="success">
+                <strong>💡 Главный приём:</strong> в задачах импликацию и эквивалентность почти всегда <strong>заменяют</strong> на ¬, ∧, ∨ — тогда можно применять все законы выше.
+            </div>
+
+            <div class="table-container">
+                <table class="laws-table laws-impl">
+                    <thead>
+                    <tr>
+                        <th>Закон</th>
+                        <th>Формулы</th>
+                        <th>Комментарий</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr>
+                        <td><strong>Выражение импликации через ¬ и ∨</strong></td>
+                        <td>A → B = ¬A ∨ B</td>
+                        <td>Самое важное преобразование. Импликация ложна только при A = 1, B = 0.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Закон контрапозиции</strong></td>
+                        <td>A → B = ¬B → ¬A</td>
+                        <td>«Если A, то B» равносильно «если не B, то не A». Замена A → B на B → A <strong>недопустима</strong>.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Отрицание импликации</strong></td>
+                        <td>¬(A → B) = A ∧ ¬B</td>
+                        <td>Следует из закона де Моргана: ¬(¬A ∨ B) = A ∧ ¬B.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Закон экспорта</strong><br>(объединение посылок)</td>
+                        <td>A → (B → C) = (A ∧ B) → C</td>
+                        <td>Вложенную импликацию можно заменить конъюнкцией условий.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Распределение импликации</strong></td>
+                        <td>A → (B ∧ C) = (A → B) ∧ (A → C)<br>(A ∨ B) → C = (A → C) ∧ (B → C)<br>A → (B ∨ C) = (A → B) ∨ (A → C)</td>
+                        <td>Позволяют «разбить» сложную импликацию на простые.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Выражение эквивалентности</strong></td>
+                        <td>A ≡ B = (A → B) ∧ (B → A)<br>A ≡ B = (A ∧ B) ∨ (¬A ∧ ¬B)<br>A ≡ B = (¬A ∨ B) ∧ (A ∨ ¬B)</td>
+                        <td>Эквивалентность — это «взаимная импликация». Истинна, когда A и B одинаковы.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Выражение исключающего ИЛИ</strong></td>
+                        <td>A ⊕ B = ¬(A ≡ B)<br>A ⊕ B = (A ∧ ¬B) ∨ (¬A ∧ B)</td>
+                        <td>Истинно, когда A и B различны.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Отрицание эквивалентности</strong></td>
+                        <td>¬(A ≡ B) = A ≡ ¬B = ¬A ≡ B</td>
+                        <td>Отрицание можно «переносить» на любой из операндов эквивалентности.</td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="warning">
+                <strong>⚠️ Чего делать нельзя:</strong>
+                <ul>
+                    <li>Импликация <strong>не коммутативна</strong>: A → B ≠ B → A.</li>
+                    <li>Импликация <strong>не ассоциативна</strong>: (A → B) → C ≠ A → (B → C).</li>
+                    <li>Закон де Моргана нельзя применять «не до конца»: ¬(A ∧ B) ≠ ¬A ∧ ¬B.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="examples" class="section">
+            <h2><span class="emoji">🛠️</span>Примеры применения законов</h2>
+
+            <div class="task-card">
+                <h4>Пример 1. Законы де Моргана и двойное отрицание</h4>
+                <div class="solution">
+                    <p>Упростить: <strong>¬(¬A ∨ B)</strong></p>
+                    <ol>
+                        <li>¬(¬A ∨ B) = ¬(¬A) ∧ ¬B — закон де Моргана</li>
+                        <li>¬(¬A) ∧ ¬B = A ∧ ¬B — закон двойного отрицания</li>
+                    </ol>
+                    <p><strong>Ответ:</strong> A ∧ ¬B</p>
+                    <p><strong>В программировании:</strong> условие <span class="code">not (x &lt; 3 or x &gt; 7)</span> равносильно <span class="code">x &gt;= 3 and x &lt;= 7</span> (или <span class="code">3 &lt;= x &lt;= 7</span>).</p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Пример 2. Законы поглощения</h4>
+                <div class="solution">
+                    <p>Упростить: <strong>(A ∧ B) ∨ A ∨ (A ∧ C)</strong></p>
+                    <ol>
+                        <li>(A ∧ B) ∨ A = A — закон поглощения (A ∨ (A ∧ B) = A)</li>
+                        <li>A ∨ (A ∧ C) = A — закон поглощения</li>
+                    </ol>
+                    <p><strong>Ответ:</strong> A</p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Пример 3. Склеивание</h4>
+                <div class="solution">
+                    <p>Упростить: <strong>(A ∧ B ∧ C) ∨ (A ∧ B ∧ ¬C)</strong></p>
+                    <ol>
+                        <li>Выносим общий множитель A ∧ B (дистрибутивность): (A ∧ B) ∧ (C ∨ ¬C)</li>
+                        <li>C ∨ ¬C = 1 — закон исключённого третьего</li>
+                        <li>(A ∧ B) ∧ 1 = A ∧ B — нейтральный элемент</li>
+                    </ol>
+                    <p><strong>Ответ:</strong> A ∧ B</p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Пример 4. Раскрытие импликации</h4>
+                <div class="solution">
+                    <p>Упростить: <strong>(A → B) ∧ (A → ¬B)</strong></p>
+                    <ol>
+                        <li>Заменяем импликации: (¬A ∨ B) ∧ (¬A ∨ ¬B)</li>
+                        <li>Дистрибутивность (вынесение ¬A): ¬A ∨ (B ∧ ¬B)</li>
+                        <li>B ∧ ¬B = 0 — закон противоречия: ¬A ∨ 0</li>
+                        <li>¬A ∨ 0 = ¬A — нейтральный элемент</li>
+                    </ol>
+                    <p><strong>Ответ:</strong> ¬A. Смысл: если из A следуют и B, и ¬B, то A может быть только ложным.</p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Пример 5. Доказательство закона Порецкого через дистрибутивность</h4>
+                <div class="solution">
+                    <p>Доказать: <strong>A ∨ (¬A ∧ B) = A ∨ B</strong></p>
+                    <ol>
+                        <li>A ∨ (¬A ∧ B) = (A ∨ ¬A) ∧ (A ∨ B) — дистрибутивность ∨ относительно ∧</li>
+                        <li>A ∨ ¬A = 1 — закон исключённого третьего: 1 ∧ (A ∨ B)</li>
+                        <li>1 ∧ (A ∨ B) = A ∨ B — нейтральный элемент</li>
+                    </ol>
+                    <p><strong>Что и требовалось доказать.</strong></p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Пример 6. Сведение к эквивалентности</h4>
+                <div class="solution">
+                    <p>Упростить: <strong>(A ∨ ¬B) ∧ (¬A ∨ B)</strong></p>
+                    <ol>
+                        <li>Раскрываем скобки (дистрибутивность): (A ∧ ¬A) ∨ (A ∧ B) ∨ (¬B ∧ ¬A) ∨ (¬B ∧ B)</li>
+                        <li>A ∧ ¬A = 0 и ¬B ∧ B = 0 — закон противоречия: 0 ∨ (A ∧ B) ∨ (¬A ∧ ¬B) ∨ 0</li>
+                        <li>Отбрасываем нули: (A ∧ B) ∨ (¬A ∧ ¬B)</li>
+                        <li>Это формула эквивалентности</li>
+                    </ol>
+                    <p><strong>Ответ:</strong> A ≡ B</p>
+                </div>
+            </div>
+
+            <div class="task-card">
+                <h4>Пример 7. Применение в задачах с неравенствами</h4>
+                <div class="solution">
+                    <p>Упростить условие: <strong>¬(x &gt; 10) ∨ (x &gt; 10 ∧ x &lt; 20)</strong></p>
+                    <p>Пусть P = (x &gt; 10), Q = (x &lt; 20). Тогда выражение: ¬P ∨ (P ∧ Q)</p>
+                    <ol>
+                        <li>¬P ∨ (P ∧ Q) = (¬P ∨ P) ∧ (¬P ∨ Q) — дистрибутивность</li>
+                        <li>¬P ∨ P = 1: 1 ∧ (¬P ∨ Q) = ¬P ∨ Q</li>
+                        <li>Подставляем обратно: (x ≤ 10) ∨ (x &lt; 20)</li>
+                        <li>Если x ≤ 10, то x &lt; 20 тоже истинно, то есть (x ≤ 10) ⊂ (x &lt; 20), поэтому в дизъюнкции остаётся более широкое условие x &lt; 20</li>
+                    </ol>
+                    <p><strong>Ответ:</strong> x &lt; 20</p>
+                </div>
+            </div>
+
+            <div class="success">
+                <h3>✅ Краткий план упрощения логического выражения</h3>
+                <ol>
+                    <li>Замените импликации, эквивалентности и ⊕ на ¬, ∧, ∨.</li>
+                    <li>Раскройте отрицания над скобками по законам де Моргана и уберите двойные отрицания.</li>
+                    <li>Примените дистрибутивность: вынесите общие множители или раскройте скобки.</li>
+                    <li>Используйте законы противоречия, исключённого третьего и законы с константами.</li>
+                    <li>Завершите законами поглощения, склеивания и идемпотентности.</li>
+                    <li>Проверьте результат таблицей истинности или программой.</li>
+                </ol>
+            </div>
+        </section>
+    </main>
+
+    <a href="#" id="backToTop" class="back-to-top" title="Вернуться в начало">↑</a>
+</div>
+
+<style>
+    .back-to-top {
+        display: none;
+        position: fixed;
+        bottom: 30px;
+        right: 30px;
+        background: #3498db;
+        color: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        text-align: center;
+        line-height: 50px;
+        font-size: 24px;
+        text-decoration: none;
+        cursor: pointer;
+        z-index: 999;
+        transition: all 0.3s ease;
+    }
+
+    .back-to-top.visible {
+        display: block;
+    }
+
+    .back-to-top:hover {
+        background: #2980b9;
+        transform: translateY(-5px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+
+    pre {
+        background: #f5f5f5;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        padding: 15px;
+        overflow-x: auto;
+        font-family: 'Courier New', monospace;
+        line-height: 1.5;
+    }
+
+    code {
+        font-family: 'Courier New', monospace;
+        background: #f0f0f0;
+        padding: 2px 6px;
+        border-radius: 4px;
+        font-size: 0.95em;
+    }
+
+    pre code {
+        background: none;
+        padding: 0;
+        border-radius: 0;
+    }
+
+    .section ul {
+        margin-left: 20px;
+        margin-top: 10px;
+    }
+
+    .section ul li {
+        margin-bottom: 8px;
+        line-height: 1.7;
+    }
+
+    .section ol {
+        margin-left: 20px;
+        margin-top: 10px;
+    }
+
+    .section ol li {
+        margin-bottom: 10px;
+        line-height: 1.7;
+    }
+
+    .ov {
+        text-decoration: overline;
+    }
+
+    .truth-table th,
+    .truth-table td {
+        text-align: center;
+        font-family: 'Courier New', monospace;
+        font-size: 1.05em;
+    }
+
+    .truth-table td.t1 {
+        background: #d4edda;
+        font-weight: bold;
+    }
+
+    .truth-table td.t0 {
+        background: #f8d7da;
+        font-weight: bold;
+    }
+
+    .laws-table td {
+        vertical-align: top;
+        line-height: 1.6;
+    }
+
+    .laws-table td:nth-child(2),
+    .laws-table td:nth-child(3) {
+        font-family: 'Courier New', monospace;
+        white-space: nowrap;
+    }
+
+    .laws-table td[colspan] + td,
+    .laws-impl td:nth-child(3) {
+        font-family: inherit;
+        white-space: normal;
+    }
+</style>
+
+<script>
+    const backToTop = document.getElementById('backToTop');
+
+    window.addEventListener('scroll', function() {
+        if (window.scrollY > 300) {
+            backToTop.classList.add('visible');
+        } else {
+            backToTop.classList.remove('visible');
+        }
+    });
+
+    document.getElementById('backToTop').addEventListener('click', function(e) {
+        e.preventDefault();
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const target = document.querySelector(this.getAttribute('href'));
+            if (target) {
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            }
+        });
+    });
+
+    window.addEventListener('scroll', function() {
+        const sections = document.querySelectorAll('.section');
+        const navLinks = document.querySelectorAll('.nav a');
+
+        let current = '';
+        sections.forEach(section => {
+            const sectionTop = section.offsetTop;
+            if (pageYOffset >= sectionTop - 200) {
+                current = section.getAttribute('id');
+            }
+        });
+
+        navLinks.forEach(link => {
+            link.style.background = '';
+            if (link.getAttribute('href') === '#' + current) {
+                link.style.background = '#3498db';
+            }
+        });
+    });
+</script>
+<script src="assets/js/prism.js"></script>
+</body>
+</html>
